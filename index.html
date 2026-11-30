@@ -3,61 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My summary | SMART Patient App</title>
+  <title>MyHealth Connect | Patient Health Summary</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 40rem; line-height: 1.45; padding: 0 1rem; }
-    section { margin-top: 1.5rem; }
-    h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
-    ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
-    button, textarea { font: inherit; }
-    textarea { width: 100%; min-height: 6rem; }
-    .error { color: #8a1f1f; }
-    .muted { color: #444; }
-    #qr { display: none; margin-top: 0.75rem; }
-  </style>
+:root{color-scheme:light;--navy:#12364b;--teal:#0c756e;--ink:#183344;--muted:#526575;--line:#dce5eb}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f2f6f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:19px}a{color:var(--teal)}.top{display:flex;align-items:center;gap:14px;margin-bottom:28px}.brand{font-size:22px;font-weight:750}.brand-icon{background:var(--teal);color:white;border-radius:14px;padding:12px;font-size:24px}.muted{color:var(--muted)}.hero{background:var(--navy);color:white;padding:28px;border-radius:20px;margin-bottom:24px}.hero .muted{color:#d4e8ef}.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:700;color:#b8e7e4}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:16px 0 24px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 16px #12364b08}.card-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.card-head h2{margin:0}.symbol{background:#e1f4f3;color:var(--teal);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;font-size:23px}.allergy .symbol{background:#fff0d8;color:#9a5209}.meds .symbol{background:#e7efff;color:#3267ac}.count{margin-left:auto;font-size:14px;color:var(--muted)}ul{list-style:none;margin:0;padding:0}li{padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}li.empty{color:var(--muted);font-style:italic}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}button,.button{font:inherit;font-weight:650;background:var(--teal);color:white;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.6;cursor:wait}.secondary{background:white;color:var(--teal);border:1px solid var(--teal)}:focus-visible{outline:3px solid #d88b18;outline-offset:4px}textarea{width:100%;min-height:85px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;overflow-wrap:anywhere}.error{background:#fff0ef;color:#8a1f1f;padding:16px;border-radius:12px}#qr{display:none;margin:20px auto;width:fit-content;padding:16px;background:white;border:1px solid var(--line);border-radius:12px}#qr img,#qr canvas{max-width:100%;height:auto}.notice{background:#eef5f7;padding:14px;border-radius:10px;font-size:14px}.footer{text-align:center;color:var(--muted);font-size:13px;margin:30px 0}.signout{text-align:right;margin-top:20px}@media(max-width:500px){main{padding:16px}.hero,.panel{padding:20px}.actions button,.actions .button{width:100%;text-align:center}}
+</style>
 </head>
 <body>
   <main>
-    <h1>My summary</h1>
-
-    <section id="signed-out">
-      <p>Sign in as the patient. This app builds an International Patient Summary from your sandbox record, then a SMART Health Link you can scan.</p>
-      <ul>
-        <li><a href="./launch.html">Sign in</a></li>
-        <li><a href="./health.html">Health check</a></li>
-      </ul>
+    <header class="top"><span class="brand-icon" aria-hidden="true">✚</span><div><div class="brand">MyHealth Connect</div><div class="muted">Personal health portal</div></div></header>
+    <section id="signed-out" class="panel">
+      <h1>Your health, all in one place.</h1>
+      <p>Sign in to view your sandbox patient record and create a shareable health summary.</p>
+      <div class="actions"><a class="button" href="./launch.html">Sign in to my health record</a><a href="./health.html">System health check</a></div>
     </section>
-
     <section id="record" hidden>
-      <h2>Patient</h2>
-      <p id="identity"></p>
-
-      <h2>Problems</h2>
-      <ul id="problems"></ul>
-      <h2>Allergies</h2>
-      <ul id="allergies"></ul>
-      <h2>Medications</h2>
-      <ul id="medications"></ul>
-      <h2>Immunizations</h2>
-      <ul id="immunizations"></ul>
-      <h2>Results</h2>
-      <ul id="results"></ul>
-
-      <section>
-        <h2>SMART Health Link</h2>
-        <p class="muted">Creates a SMART Health Link and hosts the encrypted summary on the public SHL demo server so you can scan right away.</p>
-        <p><button id="share" type="button">Create health link</button></p>
-        <p id="share-status" class="muted"></p>
-        <textarea id="share-link" hidden readonly></textarea>
-        <p id="qr" aria-label="QR code for the SMART Health Link"></p>
+      <header class="hero"><p class="eyebrow">YOUR PERSONAL HEALTH RECORD</p><h1 id="welcome">My health summary</h1><p id="identity" class="muted"></p></header>
+      <h2>My health at a glance</h2>
+      <div class="grid">
+        <section class="panel "><div class="card-head"><span class="symbol" aria-hidden="true">♡</span><h2>Health Conditions</h2><span class="count" id="problems-count"></span></div><ul id="problems"></ul></section>
+        <section class="panel allergy"><div class="card-head"><span class="symbol" aria-hidden="true">!</span><h2>Allergies</h2><span class="count" id="allergies-count"></span></div><ul id="allergies"></ul></section>
+        <section class="panel meds"><div class="card-head"><span class="symbol" aria-hidden="true">Rx</span><h2>Medications</h2><span class="count" id="medications-count"></span></div><ul id="medications"></ul></section>
+        <section class="panel "><div class="card-head"><span class="symbol" aria-hidden="true">✚</span><h2>Immunizations</h2><span class="count" id="immunizations-count"></span></div><ul id="immunizations"></ul></section>
+        <section class="panel "><div class="card-head"><span class="symbol" aria-hidden="true">≋</span><h2>Lab & Test Results</h2><span class="count" id="results-count"></span></div><ul id="results"></ul></section>
+      </div>
+      <section class="panel">
+        <h2>Share my health summary</h2>
+        <p>Create a SMART Health Link with a scannable QR code.</p>
+        <p class="notice"><strong>Sandbox demo only.</strong> Your encrypted summary will be uploaded to a public demo server. Anyone with the complete link or QR code may be able to read it. Do not use real patient data here.</p>
+        <div class="actions"><button id="share" type="button">Create SMART Health Link</button><button id="copy" class="secondary" type="button" hidden>Copy link</button></div>
+        <p id="share-status" class="muted" role="status" aria-live="polite"></p>
+        <textarea id="share-link" aria-label="Shareable health link" hidden readonly></textarea>
+        <div id="qr" role="img" aria-label="QR code for the SMART Health Link"></div>
       </section>
-
-      <p><a href="./" id="sign-out">Sign out</a></p>
+      <p class="signout"><a href="./" id="sign-out">Sign out</a></p>
     </section>
-
-    <p id="error" class="error" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <footer class="footer">MyHealth Connect · Powered by SMART on FHIR · Sandbox demonstration</footer>
   </main>
   <script>
     var params = new URLSearchParams(location.search);
@@ -78,9 +61,25 @@
     });
 
     document.getElementById("share").addEventListener("click", function () {
+      var button = document.getElementById("share");
+      if (!summary) return;
+      button.disabled = true;
+      document.getElementById("copy").hidden = true;
+      document.getElementById("share-link").hidden = true;
+      document.getElementById("qr").style.display = "none";
       createHealthLink(summary).catch(function (error) {
         document.getElementById("share-status").textContent = error.message || String(error);
-      });
+      }).finally(function () { button.disabled = false; });
+    });
+
+    document.getElementById("copy").addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("share-link").value);
+        document.getElementById("share-status").textContent = "Link copied.";
+      } catch (error) {
+        document.getElementById("share-link").select();
+        document.getElementById("share-status").textContent = "Select and copy the link manually.";
+      }
     });
 
     // The sandbox does not implement Patient/$summary. These reads are the
@@ -119,6 +118,7 @@
       document.getElementById("signed-out").hidden = true;
       document.getElementById("record").hidden = false;
       var patient = data.patient;
+      document.getElementById("welcome").textContent = "Welcome, " + formatName(patient) + "!";
       document.getElementById("identity").textContent = [
         formatName(patient),
         patient.gender || "gender not recorded",
@@ -135,9 +135,11 @@
     function fillList(id, items, label) {
       var list = document.getElementById(id);
       list.textContent = "";
+      document.getElementById(id + "-count").textContent = items.length + " shown";
       if (!items.length) {
         var empty = document.createElement("li");
-        empty.textContent = "None recorded";
+        empty.className = "empty";
+        empty.textContent = "No information available";
         list.appendChild(empty);
         return;
       }
@@ -191,6 +193,7 @@
       var box = document.getElementById("share-link");
       box.hidden = false;
       box.value = viewer;
+      document.getElementById("copy").hidden = false;
       await drawQr(viewer);
       status.textContent = "Scan this code, or copy the link.";
     }
@@ -201,8 +204,8 @@
       holder.textContent = "";
       new QRCode(holder, {
         text: text,
-        width: 120,
-        height: 120,
+        width: 220,
+        height: 220,
         correctLevel: QRCode.CorrectLevel.L
       });
     }
